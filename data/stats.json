@@ -3,7 +3,7 @@
   "repositories": 25,
   "stars": 0,
   "forks": 0,
-  "contributions": 262,
+  "contributions": 263,
   "contributions_source": "github_contributions_page",
   "followers": 6,
   "following": 10,
@@ -11,27 +11,98 @@
     {
       "name": "JavaScript",
       "repos": 11,
-      "percent": 61.1
+      "percent": 57.9
     },
     {
       "name": "HTML",
       "repos": 3,
-      "percent": 16.7
+      "percent": 15.8
     },
     {
       "name": "Java",
       "repos": 2,
-      "percent": 11.1
+      "percent": 10.5
     },
     {
       "name": "EJS",
       "repos": 1,
-      "percent": 5.6
+      "percent": 5.3
+    },
+    {
+      "name": "Python",
+      "repos": 1,
+      "percent": 5.3
     },
     {
       "name": "TypeScript",
       "repos": 1,
-      "percent": 5.6
+      "percent": 5.3
+    }
+  ],
+  "featured_projects": [
+    {
+      "name": "ScaleNest",
+      "slug": "scalenest",
+      "description": "ScaleNest is a production-ready multi-tenant SaaS platform built using the MERN stack. The idea is similar to platforms like Notion, Slack, or Jira, where multiple companies use the same application but each company can only access its own data.",
+      "url": "https://github.com/navjot0079/ScaleNest",
+      "homepage": "https://scale-nest-psi.vercel.app",
+      "stars": 0,
+      "language": "JavaScript",
+      "topics": [
+        "deadline-tracker",
+        "logging",
+        "notion"
+      ],
+      "pushed_at": "2026-07-13T06:19:58Z",
+      "updated_label": "updated 4mo ago"
+    },
+    {
+      "name": "ResumeAI",
+      "slug": "resumeai",
+      "description": "A full-stack AI-powered resume analyzer that scores your resume against any job description using Google Gemini and gives actionable feedback to beat ATS filters.",
+      "url": "https://github.com/navjot0079/ResumeAI",
+      "homepage": "https://resume-ai-qfdd.vercel.app/",
+      "stars": 0,
+      "language": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "ats-score",
+        "fastapi"
+      ],
+      "pushed_at": "2026-09-22T16:09:12Z",
+      "updated_label": "updated 2mo ago"
+    },
+    {
+      "name": "Wordle",
+      "slug": "wordle",
+      "description": "A sleek, animated Wordle-style word guessing game built with Next.js, React, TypeScript and Tailwind CSS. Guess the hidden 5-letter word in 6 tries \u2014 with smooth flip animations, confetti celebrations, and persistent player stats.",
+      "url": "https://github.com/navjot0079/Wordle",
+      "homepage": "https://word-guessing-game-flax-pi.vercel.app/",
+      "stars": 0,
+      "language": "TypeScript",
+      "topics": [
+        "javascript",
+        "nextjs",
+        "single-player"
+      ],
+      "pushed_at": "2026-07-16T16:53:40Z",
+      "updated_label": "updated 4mo ago"
+    },
+    {
+      "name": "Eventify",
+      "slug": "eventify",
+      "description": "Eventify is a full-stack event management system that allows users to host events, register for events, receive auto-generated e-tickets, and manage everything through a clean and interactive UI.",
+      "url": "https://github.com/navjot0079/Eventify",
+      "homepage": null,
+      "stars": 0,
+      "language": "JavaScript",
+      "topics": [
+        "email-notification",
+        "event-booking",
+        "event-management-platform"
+      ],
+      "pushed_at": "2026-07-29T12:31:55Z",
+      "updated_label": "updated 4mo ago"
     }
   ],
   "updated_date": "2026-12-05"

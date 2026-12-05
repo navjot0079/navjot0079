@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json data/.asset_state.json assets/profile-card.gif assets/github-stats.svg
+          git add data/stats.json data/.asset_state.json assets/
           if git diff --cached --quiet; then
             echo "No asset changes detected. Skipping commit."
             exit 0

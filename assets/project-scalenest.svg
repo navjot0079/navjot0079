@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="224" viewBox="0 0 440 224" role="img" aria-label="ScaleNest — View Project on GitHub">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#092B2B"/>
+      <stop offset="50%" stop-color="#071C1D"/>
+      <stop offset="100%" stop-color="#0B1113"/>
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#21C7B5"/>
+      <stop offset="55%" stop-color="#168F85"/>
+      <stop offset="100%" stop-color="#0D6B5E"/>
+    </linearGradient>
+    <style>
+      .cursor { animation: blink 1.1s steps(1, end) infinite; }
+      .hud-spin { transform-origin: 368px 108px; animation: spin 14s linear infinite; }
+      .hud-pulse { animation: pulse 3s ease-in-out infinite; }
+      @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.15; } }
+      @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes pulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .hud-spin, .hud-pulse { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="438" height="222" rx="16" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.4"/>
+  <line x1="28" y1="2" x2="412" y2="2" stroke="#70E5D5" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Card Terminal Top Bar -->
+  <circle cx="22" cy="19" r="3" fill="#21C7B5"/>
+  <text x="32" y="23" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">ScaleNest</text>
+  <circle cx="418" cy="19" r="3.5" fill="#21C7B5" class="hud-pulse"/>
+  <line x1="1" y1="35" x2="439" y2="35" stroke="#134E4A" stroke-width="1"/>
+
+  <!-- Title + Cursor -->
+  <text x="22" y="76" fill="#D8F5F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">ScaleNest</text>
+  <rect x="130.6" y="73" width="10" height="2.5" rx="1" fill="#21C7B5" class="cursor"/>
+
+  <!-- Description & Tags -->
+  <text x="22" y="104" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">ScaleNest is a production-ready</text><text x="22" y="122" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">multi-tenant SaaS platform built...</text>
+  <rect x="22.0" y="136" width="135.2" height="22" rx="11" fill="#0B2F2F" stroke="#168F85" stroke-width="1"/><text x="89.6" y="151" text-anchor="middle" fill="#70E5D5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5">deadline-tracker</text><rect x="165.2" y="136" width="70.4" height="22" rx="11" fill="#0B2F2F" stroke="#168F85" stroke-width="1"/><text x="200.4" y="151" text-anchor="middle" fill="#70E5D5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5">logging</text>
+
+  <!-- Decorative Animated HUD Ring (No Fake Percentages) -->
+  <circle cx="368" cy="108" r="36" fill="#07191A" stroke="#134E4A" stroke-width="2"/>
+  <circle cx="368" cy="108" r="36" fill="none" stroke="#21C7B5" stroke-width="4" stroke-dasharray="68 28 36 94" stroke-linecap="round" class="hud-spin"/>
+  <circle cx="368" cy="108" r="27" fill="none" stroke="#70E5D5" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="368" y="109" text-anchor="middle" fill="#D8F5F0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">LIVE</text>
+  <text x="368" y="122" text-anchor="middle" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="8" letter-spacing="1">DEPLOYED</text>
+
+  <!-- Bottom Metadata + View Project CTA -->
+  <line x1="18" y1="176" x2="422" y2="176" stroke="#134E4A" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="22" y="201" fill="#70E5D5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">★ 0</text>
+  <text x="64" y="201" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">updated 4mo ago</text>
+
+  <rect x="306" y="185" width="116" height="26" rx="13" fill="#0B2F2F" stroke="#21C7B5" stroke-width="1.2"/>
+  <text x="364" y="202" text-anchor="middle" fill="#D8F5F0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">View Project ↗</text>
+</svg>

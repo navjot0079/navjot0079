@@ -1,4 +1,4 @@
-"""Fetch live GitHub profile statistics for the profile README assets."""
+"""Fetch live GitHub profile and featured repository statistics for README assets."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_USERNAME = "navjot0079"
+FEATURED_REPO_NAMES = ["ScaleNest", "ResumeAI", "Wordle", "Eventify"]
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATS_PATH = ROOT_DIR / "data" / "stats.json"
 
@@ -97,6 +98,26 @@ def _fetch_contributions_public_page(username: str) -> int | None:
     return None
 
 
+def _format_relative_time(iso_timestamp: str | None) -> str:
+    if not iso_timestamp:
+        return "recently"
+    try:
+        dt = datetime.fromisoformat(iso_timestamp.replace("Z", "+00:00"))
+        now = datetime.now(timezone.utc)
+        days = max(0, (now - dt).days)
+        if days == 0:
+            return "today"
+        if days < 30:
+            return f"{days}d ago"
+        months = days // 30
+        if months < 12:
+            return f"{months}mo ago"
+        years = days // 365
+        return f"{years}y ago"
+    except ValueError:
+        return "recently"
+
+
 def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
     token = os.environ.get("GH_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
@@ -107,7 +128,9 @@ def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
     total_forks = sum(int(r.get("forks_count", 0)) for r in repos)
 
     lang_counts: Counter[str] = Counter()
+    repo_by_name: dict[str, dict[str, Any]] = {}
     for repo in repos:
+        repo_by_name[repo.get("name", "")] = repo
         if repo.get("fork"):
             continue
         lang = repo.get("language")
@@ -124,6 +147,30 @@ def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
         for lang, count in lang_counts.most_common(6)
     ]
 
+    featured_projects: list[dict[str, Any]] = []
+    for name in FEATURED_REPO_NAMES:
+        repo = repo_by_name.get(name)
+        if not repo:
+            continue
+        topics = list(repo.get("topics") or [])
+        if not topics and repo.get("language"):
+            topics = [repo["language"].lower()]
+        homepage = (repo.get("homepage") or "").strip()
+        featured_projects.append(
+            {
+                "name": repo["name"],
+                "slug": repo["name"].lower(),
+                "description": (repo.get("description") or "").strip(),
+                "url": repo["html_url"],
+                "homepage": homepage or None,
+                "stars": int(repo.get("stargazers_count", 0)),
+                "language": repo.get("language") or "Code",
+                "topics": topics[:3],
+                "pushed_at": repo.get("pushed_at"),
+                "updated_label": f"updated {_format_relative_time(repo.get('pushed_at'))}",
+            }
+        )
+
     contributions: int | None = None
     contributions_source = "unavailable"
     if token:
@@ -136,7 +183,6 @@ def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
         if contributions is not None:
             contributions_source = "github_contributions_page"
 
-    # Preserve previously known contributions if transient fetch fails, otherwise report None
     if contributions is None and STATS_PATH.exists():
         try:
             prev = json.loads(STATS_PATH.read_text(encoding="utf-8"))
@@ -156,6 +202,7 @@ def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
         "followers": int(user_data.get("followers", 0)),
         "following": int(user_data.get("following", 0)),
         "top_languages": top_languages,
+        "featured_projects": featured_projects,
         "updated_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
 
@@ -163,7 +210,16 @@ def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
 def stats_meaningfully_changed(old: dict[str, Any] | None, new: dict[str, Any]) -> bool:
     if old is None:
         return True
-    keys = ["username", "repositories", "stars", "forks", "contributions", "followers", "top_languages"]
+    keys = [
+        "username",
+        "repositories",
+        "stars",
+        "forks",
+        "contributions",
+        "followers",
+        "top_languages",
+        "featured_projects",
+    ]
     return any(old.get(k) != new.get(k) for k in keys)
 
 
@@ -186,8 +242,11 @@ def main() -> int:
 
     if stats_meaningfully_changed(old_stats, new_stats):
         STATS_PATH.write_text(json.dumps(new_stats, indent=2) + "\n", encoding="utf-8")
-        print(f"Updated {STATS_PATH}: repos={new_stats['repositories']}, stars={new_stats['stars']}, "
-              f"contributions={new_stats['contributions']}, followers={new_stats['followers']}")
+        print(
+            f"Updated {STATS_PATH}: repos={new_stats['repositories']}, stars={new_stats['stars']}, "
+            f"contributions={new_stats['contributions']}, followers={new_stats['followers']}, "
+            f"featured={len(new_stats['featured_projects'])}"
+        )
     else:
         print("No meaningful changes in GitHub stats; keeping existing stats.json untouched.")
     return 0
