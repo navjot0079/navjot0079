@@ -3,7 +3,7 @@
   "repositories": 25,
   "stars": 0,
   "forks": 0,
-  "contributions": 263,
+  "contributions": 265,
   "contributions_source": "github_contributions_page",
   "followers": 6,
   "following": 10,
@@ -102,6 +102,72 @@
         "event-management-platform"
       ],
       "pushed_at": "2026-07-29T12:31:55Z",
+      "updated_label": "updated 4mo ago"
+    }
+  ],
+  "showcase_projects": [
+    {
+      "name": "FitQuest",
+      "slug": "fitquest",
+      "description": "FitQuest is a full-stack fitness platform that combines workout tracking, real-time communication, and gamification to make fitness engaging and motivating.",
+      "url": "https://github.com/navjot0079/FitQuest",
+      "homepage": null,
+      "stars": 0,
+      "language": "EJS",
+      "topics": [
+        "chat-application",
+        "gamification-platform",
+        "leaderboard"
+      ],
+      "pushed_at": "2026-07-16T16:10:22Z",
+      "updated_label": "updated 4mo ago"
+    },
+    {
+      "name": "TaskSphere",
+      "slug": "tasksphere",
+      "description": "A complete, production-ready Task Manager SaaS application with modern UI, real-time features, and scalable architecture.",
+      "url": "https://github.com/navjot0079/TaskSphere",
+      "homepage": "https://task-sphere-woad.vercel.app",
+      "stars": 0,
+      "language": "JavaScript",
+      "topics": [
+        "chat-feature",
+        "email-invitation",
+        "jira"
+      ],
+      "pushed_at": "2026-05-01T15:34:09Z",
+      "updated_label": "updated 7mo ago"
+    },
+    {
+      "name": "Noor-Crochets",
+      "slug": "noor-crochets",
+      "description": "A modern, premium, and aesthetic full-stack e-commerce platform for a handmade crochet brand. Built with React, Tailwind CSS, Framer Motion, Node.js, Express, and MongoDB.",
+      "url": "https://github.com/navjot0079/Noor-Crochets",
+      "homepage": "https://noor-crochets.vercel.app",
+      "stars": 0,
+      "language": "JavaScript",
+      "topics": [
+        "beautiful-ui",
+        "crochet-plushie",
+        "e-commerce"
+      ],
+      "pushed_at": "2026-07-26T06:23:31Z",
+      "updated_label": "updated 4mo ago"
+    },
+    {
+      "name": "RatnaAI",
+      "slug": "ratnaai",
+      "description": "RatnaAI is an intelligent gemstone recommendation platform that helps users discover gemstones based on their birth details, zodiac sign, planetary positions, and personal preferences.",
+      "url": "https://github.com/navjot0079/RatnaAI",
+      "homepage": "https://ratna-ai.vercel.app",
+      "stars": 0,
+      "language": "JavaScript",
+      "topics": [
+        "birthchart",
+        "gemstone",
+        "recommendation-system"
+      ],
+      "pushed_at": "2026-07-12T15:41:11Z",
       "updated_label": "updated 4mo ago"
     }
   ],

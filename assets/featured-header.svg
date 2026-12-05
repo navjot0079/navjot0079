@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="58" viewBox="0 0 900 58" role="img" aria-label="FEATURED.PROJECTS">
+  <defs>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#101A19"/>
+      <stop offset="38%" stop-color="#0D3B33"/>
+      <stop offset="100%" stop-color="#0B0F12"/>
+    </linearGradient>
+    <linearGradient id="hdrBorder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00D6A3" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#00FFC2" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#00D6A3" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="898" height="56" rx="14" fill="url(#hdrGrad)" stroke="url(#hdrBorder)" stroke-width="1.4"/>
+  <circle cx="24" cy="29" r="4" fill="#00FFC2"/>
+  <text x="38" y="33" fill="#00FFC2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" letter-spacing="2">FEATURED.PROJECTS</text>
+  <text x="225" y="33" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">./featured.sh --showcase</text>
+  <text x="874" y="33" text-anchor="end" fill="#D8F5F0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">4 projects</text>
+</svg>

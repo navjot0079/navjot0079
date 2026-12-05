@@ -5,7 +5,7 @@
 <br/>
 
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=21C7B5&center=true&vCenter=true&width=700&lines=Full+Stack+Developer;MERN+Stack+Developer;500%2B+DSA+Problems+Solved;Building+Scalable+Web+Applications;Always+Learning+and+Building+%F0%9F%9A%80" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00FFC2&center=true&vCenter=true&width=700&lines=Full+Stack+Developer;MERN+Stack+Developer;500%2B+DSA+Problems+Solved;Building+Scalable+Web+Applications;Always+Learning+and+Building+%F0%9F%9A%80" alt="Typing SVG" />
 </div>
 
 ---
@@ -13,40 +13,15 @@
 ## 🛠️ Tech Stack
 
 <div align="center">
-
-### 💻 Programming Languages
-<img src="https://skillicons.dev/icons?i=java,cpp,js,ts,python,mysql&theme=dark" alt="Programming Languages" />
-
-<br/><br/>
-
-### 🎨 Frontend Development
-<img src="https://skillicons.dev/icons?i=react,nextjs,html,css,tailwind,vite&theme=dark" alt="Frontend Development" />
-
-<br/><br/>
-
-### ⚙️ Backend Development
-<img src="https://skillicons.dev/icons?i=nodejs,express&theme=dark" alt="Backend Development" />
-
-<br/><br/>
-
-### 🗄️ Databases & Caching
-<img src="https://skillicons.dev/icons?i=mongodb,mysql,postgres,redis&theme=dark" alt="Databases and Caching" />
-
-<br/><br/>
-
-### ☁️ Cloud, DevOps & Developer Tools
-<img src="https://skillicons.dev/icons?i=aws,docker,git,github,postman,vscode&theme=dark" alt="Cloud DevOps and Developer Tools" />
-
+  <img src="assets/tech-stack.svg" alt="Tech Stack — Programming Languages, Frontend, Backend, Databases & Caching, Cloud, DevOps & Developer Tools" width="900" />
 </div>
 
 ---
 
-## 📊 GitHub Statistics
+## ⚡ Technical Skills
 
 <div align="center">
-  <img src="assets/github-stats.svg" alt="GitHub Telemetry and Language Distribution" width="900" />
-  <br/><br/>
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=navjot0079&bg_color=0B1113&color=83BDB5&line=21C7B5&point=70E5D5&area=true&area_color=0D6B5E&hide_border=true" width="100%" alt="Contribution Activity Graph" />
+  <img src="assets/technical-skills.svg" alt="Technical Skills Matrix across 6 domains" width="900" />
 </div>
 
 ---
@@ -83,6 +58,43 @@
     <a href="https://resume-ai-qfdd.vercel.app/" target="_blank" rel="noopener noreferrer">ResumeAI Live Demo ↗</a>
     &nbsp;•&nbsp;
     <a href="https://word-guessing-game-flax-pi.vercel.app/" target="_blank" rel="noopener noreferrer">Wordle Live Demo ↗</a>
+  </sub>
+</p>
+
+---
+
+## 🚀 Featured Projects
+
+<div align="center">
+  <img src="assets/featured-header.svg" alt="FEATURED.PROJECTS — 4 projects" width="900" />
+</div>
+
+<p align="center">
+  <a href="https://github.com/navjot0079/FitQuest" target="_blank" rel="noopener noreferrer">
+    <img src="assets/featured-fitquest.svg" alt="FitQuest — GitHub Repo" width="440" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/navjot0079/TaskSphere" target="_blank" rel="noopener noreferrer">
+    <img src="assets/featured-tasksphere.svg" alt="TaskSphere — GitHub Repo" width="440" />
+  </a>
+  <br/>
+  <a href="https://github.com/navjot0079/Noor-Crochets" target="_blank" rel="noopener noreferrer">
+    <img src="assets/featured-noor-crochets.svg" alt="Noor-Crochets — GitHub Repo" width="440" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/navjot0079/RatnaAI" target="_blank" rel="noopener noreferrer">
+    <img src="assets/featured-ratnaai.svg" alt="RatnaAI — GitHub Repo" width="440" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>
+    <b>Live Deployments:</b>
+    &nbsp;<a href="https://task-sphere-woad.vercel.app" target="_blank" rel="noopener noreferrer">TaskSphere Live Demo ↗</a>
+    &nbsp;•&nbsp;
+    <a href="https://noor-crochets.vercel.app" target="_blank" rel="noopener noreferrer">Noor-Crochets Live Demo ↗</a>
+    &nbsp;•&nbsp;
+    <a href="https://ratna-ai.vercel.app" target="_blank" rel="noopener noreferrer">RatnaAI Live Demo ↗</a>
   </sub>
 </p>
 

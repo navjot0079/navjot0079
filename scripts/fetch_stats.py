@@ -14,7 +14,8 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_USERNAME = "navjot0079"
-FEATURED_REPO_NAMES = ["ScaleNest", "ResumeAI", "Wordle", "Eventify"]
+LANDMARK_REPO_NAMES = ["ScaleNest", "ResumeAI", "Wordle", "Eventify"]
+FEATURED_REPO_NAMES = ["FitQuest", "TaskSphere", "Noor-Crochets", "RatnaAI"]
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATS_PATH = ROOT_DIR / "data" / "stats.json"
 
@@ -147,29 +148,34 @@ def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
         for lang, count in lang_counts.most_common(6)
     ]
 
-    featured_projects: list[dict[str, Any]] = []
-    for name in FEATURED_REPO_NAMES:
-        repo = repo_by_name.get(name)
-        if not repo:
-            continue
-        topics = list(repo.get("topics") or [])
-        if not topics and repo.get("language"):
-            topics = [repo["language"].lower()]
-        homepage = (repo.get("homepage") or "").strip()
-        featured_projects.append(
-            {
-                "name": repo["name"],
-                "slug": repo["name"].lower(),
-                "description": (repo.get("description") or "").strip(),
-                "url": repo["html_url"],
-                "homepage": homepage or None,
-                "stars": int(repo.get("stargazers_count", 0)),
-                "language": repo.get("language") or "Code",
-                "topics": topics[:3],
-                "pushed_at": repo.get("pushed_at"),
-                "updated_label": f"updated {_format_relative_time(repo.get('pushed_at'))}",
-            }
-        )
+    def _extract_repo_cards(names: list[str]) -> list[dict[str, Any]]:
+        cards: list[dict[str, Any]] = []
+        for name in names:
+            repo = repo_by_name.get(name)
+            if not repo:
+                continue
+            topics = list(repo.get("topics") or [])
+            if not topics and repo.get("language"):
+                topics = [repo["language"].lower()]
+            homepage = (repo.get("homepage") or "").strip()
+            cards.append(
+                {
+                    "name": repo["name"],
+                    "slug": repo["name"].lower().replace("_", "-"),
+                    "description": (repo.get("description") or "").strip(),
+                    "url": repo["html_url"],
+                    "homepage": homepage or None,
+                    "stars": int(repo.get("stargazers_count", 0)),
+                    "language": repo.get("language") or "Code",
+                    "topics": topics[:3],
+                    "pushed_at": repo.get("pushed_at"),
+                    "updated_label": f"updated {_format_relative_time(repo.get('pushed_at'))}",
+                }
+            )
+        return cards
+
+    featured_projects = _extract_repo_cards(LANDMARK_REPO_NAMES)
+    showcase_projects = _extract_repo_cards(FEATURED_REPO_NAMES)
 
     contributions: int | None = None
     contributions_source = "unavailable"
@@ -203,6 +209,7 @@ def fetch_github_stats(username: str = DEFAULT_USERNAME) -> dict[str, Any]:
         "following": int(user_data.get("following", 0)),
         "top_languages": top_languages,
         "featured_projects": featured_projects,
+        "showcase_projects": showcase_projects,
         "updated_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
     }
 
@@ -219,6 +226,7 @@ def stats_meaningfully_changed(old: dict[str, Any] | None, new: dict[str, Any]) 
         "followers",
         "top_languages",
         "featured_projects",
+        "showcase_projects",
     ]
     return any(old.get(k) != new.get(k) for k in keys)
 
