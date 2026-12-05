@@ -1,0 +1,56 @@
+name: Update GitHub Profile Assets
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/avatar.*"
+      - "scripts/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch live GitHub statistics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+        run: python scripts/fetch_stats.py navjot0079
+
+      - name: Regenerate profile card GIF and stats SVG
+        run: python scripts/generate_assets.py
+
+      - name: Commit and push updated assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json data/.asset_state.json assets/profile-card.gif assets/github-stats.svg
+          if git diff --cached --quiet; then
+            echo "No asset changes detected. Skipping commit."
+            exit 0
+          fi
+          git commit -m "chore: update GitHub profile telemetry and visual assets"
+          git push

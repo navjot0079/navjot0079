@@ -1,0 +1,38 @@
+{
+  "username": "navjot0079",
+  "repositories": 25,
+  "stars": 0,
+  "forks": 0,
+  "contributions": 262,
+  "contributions_source": "github_contributions_page",
+  "followers": 6,
+  "following": 10,
+  "top_languages": [
+    {
+      "name": "JavaScript",
+      "repos": 11,
+      "percent": 61.1
+    },
+    {
+      "name": "HTML",
+      "repos": 3,
+      "percent": 16.7
+    },
+    {
+      "name": "Java",
+      "repos": 2,
+      "percent": 11.1
+    },
+    {
+      "name": "EJS",
+      "repos": 1,
+      "percent": 5.6
+    },
+    {
+      "name": "TypeScript",
+      "repos": 1,
+      "percent": 5.6
+    }
+  ],
+  "updated_date": "2026-12-05"
+}
