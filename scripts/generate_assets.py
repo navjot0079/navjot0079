@@ -818,43 +818,60 @@ def generate_terminal_header_svg(title: str, command: str, count_label: str, out
 
 
 def generate_project_card_svg(project: dict[str, Any], out_path: Path, cta_label: str = "View Project ↗") -> None:
+    """Generate a full-length 900x216 teal HUD project card with embedded tech skill badges."""
     name = project["name"]
-    desc_lines = _wrap_description(project.get("description") or "Full-stack developer project.", max_chars=36, max_lines=2)
-    topics: list[str] = list(project.get("topics") or [])[:3]
+    language = project.get("language") or "Code"
+    desc_lines = _wrap_description(project.get("description") or "Full-stack developer project.", max_chars=84, max_lines=2)
+    tech_stack: list[dict[str, Any]] = list(project.get("tech_stack") or [])
+    if not tech_stack:
+        tech_stack = [{"icon": None, "name": t} for t in (project.get("topics") or [])[:5]]
     stars = int(project.get("stars", 0))
     updated_label = project.get("updated_label", "updated recently")
     has_demo = bool(project.get("homepage"))
 
-    title_x = 22
-    cursor_x = title_x + len(name) * 11.4 + 6
+    title_x = 26
+    cursor_x = title_x + len(name) * 12.6 + 6
 
     desc_svg = ""
     for idx, line in enumerate(desc_lines):
-        dy = 104 + idx * 18
+        dy = 100 + idx * 18
         desc_svg += (
-            f'<text x="22" y="{dy}" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" '
-            f'font-size="12">{html.escape(line)}</text>'
+            f'<text x="26" y="{dy}" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" '
+            f'font-size="12.5">{html.escape(line)}</text>'
         )
 
+    # Render tech skill badges with mini original icons where available
     pills_svg = ""
-    px = 22
-    for tag in topics:
-        label = tag if len(tag) <= 16 else tag[:14] + ".."
-        pill_w = max(56, len(label) * 7.2 + 20)
-        if px + pill_w > 304:
+    px = 26.0
+    for item in tech_stack:
+        t_name = item["name"]
+        ico_key = item.get("icon")
+        has_ico = bool(ico_key and (ICONS_DIR / f"{ico_key}.svg").exists())
+        text_w = len(t_name) * 6.8
+        pill_w = (26.0 if has_ico else 14.0) + text_w + 14.0
+        if px + pill_w > 756.0:
             break
         pills_svg += (
-            f'<rect x="{px:.1f}" y="136" width="{pill_w:.1f}" height="22" rx="11" fill="#0D2220" stroke="#00FFC2" stroke-opacity="0.30" stroke-width="1"/>'
-            f'<text x="{px + pill_w / 2:.1f}" y="151" text-anchor="middle" fill="#00FFC2" '
-            f'font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5">{html.escape(label)}</text>'
+            f'<rect x="{px:.1f}" y="132" width="{pill_w:.1f}" height="26" rx="13" '
+            f'fill="#0B1314" stroke="#00FFC2" stroke-opacity="0.32" stroke-width="1"/>'
         )
-        px += pill_w + 8
+        if has_ico:
+            pills_svg += _embed_icon_svg(ico_key, px + 7.0, 137.0, 16.0)
+            tx = px + 28.0
+        else:
+            pills_svg += f'<circle cx="{px + 11.0:.1f}" cy="145" r="2.5" fill="#00FFC2"/>'
+            tx = px + 20.0
+        pills_svg += (
+            f'<text x="{tx:.1f}" y="149" fill="#D8F5F0" '
+            f'font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">{html.escape(t_name)}</text>'
+        )
+        px += pill_w + 8.0
 
-    ring_cx, ring_cy = 368, 108
+    ring_cx, ring_cy = 824, 102
     ring_status = "LIVE" if has_demo else "CODE"
     ring_sub = "DEPLOYED" if has_demo else "GITHUB"
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="224" viewBox="0 0 440 224" role="img" aria-label="{html.escape(name)} — {html.escape(cta_label)}">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="218" viewBox="0 0 900 218" role="img" aria-label="{html.escape(name)} — {html.escape(cta_label)}">
   <defs>
     <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#101A19"/>
@@ -879,32 +896,33 @@ def generate_project_card_svg(project: dict[str, Any], out_path: Path, cta_label
     </style>
   </defs>
 
-  <rect x="1" y="1" width="438" height="222" rx="16" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.3"/>
-  <line x1="28" y1="2" x2="412" y2="2" stroke="#00FFC2" stroke-opacity="0.35" stroke-width="1"/>
+  <rect x="1" y="1" width="898" height="216" rx="16" fill="url(#cardBg)" stroke="url(#cardStroke)" stroke-width="1.3"/>
+  <line x1="36" y1="2" x2="864" y2="2" stroke="#00FFC2" stroke-opacity="0.35" stroke-width="1"/>
 
-  <circle cx="22" cy="19" r="3" fill="#00FFC2"/>
-  <text x="32" y="23" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">{html.escape(name)}</text>
-  <circle cx="418" cy="19" r="3.5" fill="#00D6A3" class="hud-pulse"/>
-  <line x1="1" y1="35" x2="439" y2="35" stroke="#00FFC2" stroke-opacity="0.18" stroke-width="1"/>
+  <circle cx="24" cy="19" r="3" fill="#00FFC2"/>
+  <text x="35" y="23" fill="#D8F5F0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">{html.escape(name)}</text>
+  <text x="165" y="23" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">// {html.escape(language)}</text>
+  <circle cx="874" cy="19" r="3.5" fill="#00D6A3" class="hud-pulse"/>
+  <line x1="1" y1="35" x2="899" y2="35" stroke="#00FFC2" stroke-opacity="0.18" stroke-width="1"/>
 
-  <text x="{title_x}" y="76" fill="#D8F5F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">{html.escape(name)}</text>
-  <rect x="{cursor_x:.1f}" y="73" width="10" height="2.5" rx="1" fill="#00FFC2" class="cursor"/>
+  <text x="{title_x}" y="74" fill="#D8F5F0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="700">{html.escape(name)}</text>
+  <rect x="{cursor_x:.1f}" y="71" width="11" height="2.5" rx="1" fill="#00FFC2" class="cursor"/>
 
   {desc_svg}
   {pills_svg}
 
-  <circle cx="{ring_cx}" cy="{ring_cy}" r="36" fill="#0B1314" stroke="#00D6A3" stroke-opacity="0.25" stroke-width="2"/>
-  <circle cx="{ring_cx}" cy="{ring_cy}" r="36" fill="none" stroke="#00FFC2" stroke-width="4" stroke-dasharray="68 28 36 94" stroke-linecap="round" class="hud-spin"/>
-  <circle cx="{ring_cx}" cy="{ring_cy}" r="27" fill="none" stroke="#00D6A3" stroke-opacity="0.40" stroke-width="1" stroke-dasharray="4 6"/>
+  <circle cx="{ring_cx}" cy="{ring_cy}" r="38" fill="#0B1314" stroke="#00D6A3" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="{ring_cx}" cy="{ring_cy}" r="38" fill="none" stroke="#00FFC2" stroke-width="4" stroke-dasharray="72 28 38 100" stroke-linecap="round" class="hud-spin"/>
+  <circle cx="{ring_cx}" cy="{ring_cy}" r="29" fill="none" stroke="#00D6A3" stroke-opacity="0.40" stroke-width="1" stroke-dasharray="4 6"/>
   <text x="{ring_cx}" y="{ring_cy + 1}" text-anchor="middle" fill="#D8F5F0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">{ring_status}</text>
-  <text x="{ring_cx}" y="{ring_cy + 14}" text-anchor="middle" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="8" letter-spacing="1">{ring_sub}</text>
+  <text x="{ring_cx}" y="{ring_cy + 15}" text-anchor="middle" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="8.5" letter-spacing="1">{ring_sub}</text>
 
-  <line x1="18" y1="176" x2="422" y2="176" stroke="#00FFC2" stroke-opacity="0.16" stroke-width="1"/>
-  <text x="22" y="201" fill="#00FFC2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">★ {stars}</text>
-  <text x="64" y="201" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5">{html.escape(updated_label)}</text>
+  <line x1="22" y1="170" x2="878" y2="170" stroke="#00FFC2" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="26" y="196" fill="#00FFC2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">★ {stars}</text>
+  <text x="72" y="196" fill="#83BDB5" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">{html.escape(updated_label)}</text>
 
-  <rect x="302" y="185" width="120" height="26" rx="13" fill="#0D2624" stroke="#00FFC2" stroke-opacity="0.65" stroke-width="1.2"/>
-  <text x="362" y="202" text-anchor="middle" fill="#D8F5F0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">{html.escape(cta_label)}</text>
+  <rect x="748" y="180" width="128" height="26" rx="13" fill="#0D2624" stroke="#00FFC2" stroke-opacity="0.65" stroke-width="1.2"/>
+  <text x="812" y="197" text-anchor="middle" fill="#D8F5F0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">{html.escape(cta_label)}</text>
 </svg>
 '''
     out_path.write_text(svg, encoding="utf-8")
@@ -969,7 +987,6 @@ def _compute_input_hash(stats: dict[str, Any], avatar_path: Path) -> str:
             "followers",
             "top_languages",
             "featured_projects",
-            "showcase_projects",
         )
     }
     h.update(json.dumps(relevant, sort_keys=True).encode("utf-8"))
@@ -1013,13 +1030,8 @@ def main() -> int:
     for proj in landmarks:
         generate_project_card_svg(proj, ASSETS_DIR / f"project-{proj['slug']}.svg", cta_label="View Project ↗")
 
-    featured = stats.get("showcase_projects", [])
-    generate_terminal_header_svg("FEATURED.PROJECTS", "./featured.sh --showcase", f"{len(featured)} projects", ASSETS_DIR / "featured-header.svg")
-    for proj in featured:
-        generate_project_card_svg(proj, ASSETS_DIR / f"featured-{proj['slug']}.svg", cta_label="GitHub Repo ↗")
-
     generate_visit_assets(stats.get("username", "navjot0079"), ASSETS_DIR)
-    print("Generated all Tech Stack, Technical Skills, Landmarks, Featured Projects, and Visit SVGs.")
+    print("Generated all Tech Stack, Technical Skills, Landmarks, and Visit SVGs.")
 
     HASH_PATH.parent.mkdir(parents=True, exist_ok=True)
     HASH_PATH.write_text(json.dumps({"hash": state_hash}, indent=2) + "\n", encoding="utf-8")
