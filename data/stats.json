@@ -1,42 +1,42 @@
 {
   "username": "navjot0079",
-  "repositories": 25,
+  "repositories": 26,
   "stars": 0,
   "forks": 0,
-  "contributions": 257,
+  "contributions": 261,
   "contributions_source": "graphql",
   "followers": 6,
   "following": 10,
   "top_languages": [
     {
       "name": "JavaScript",
-      "repos": 11,
-      "percent": 57.9
+      "repos": 13,
+      "percent": 61.9
     },
     {
       "name": "HTML",
       "repos": 3,
-      "percent": 15.8
+      "percent": 14.3
     },
     {
       "name": "Java",
       "repos": 2,
-      "percent": 10.5
+      "percent": 9.5
     },
     {
       "name": "EJS",
       "repos": 1,
-      "percent": 5.3
+      "percent": 4.8
     },
     {
       "name": "Python",
       "repos": 1,
-      "percent": 5.3
+      "percent": 4.8
     },
     {
       "name": "TypeScript",
       "repos": 1,
-      "percent": 5.3
+      "percent": 4.8
     }
   ],
   "featured_projects": [
