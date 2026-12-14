@@ -1,42 +1,42 @@
 {
   "username": "navjot0079",
-  "repositories": 26,
+  "repositories": 27,
   "stars": 0,
   "forks": 0,
-  "contributions": 262,
+  "contributions": 260,
   "contributions_source": "graphql",
   "followers": 6,
   "following": 10,
   "top_languages": [
     {
       "name": "JavaScript",
-      "repos": 13,
-      "percent": 61.9
+      "repos": 14,
+      "percent": 63.6
     },
     {
       "name": "HTML",
       "repos": 3,
-      "percent": 14.3
+      "percent": 13.6
     },
     {
       "name": "Java",
       "repos": 2,
-      "percent": 9.5
+      "percent": 9.1
     },
     {
       "name": "EJS",
       "repos": 1,
-      "percent": 4.8
+      "percent": 4.5
     },
     {
       "name": "Python",
       "repos": 1,
-      "percent": 4.8
+      "percent": 4.5
     },
     {
       "name": "TypeScript",
       "repos": 1,
-      "percent": 4.8
+      "percent": 4.5
     }
   ],
   "featured_projects": [
@@ -160,7 +160,7 @@
         }
       ],
       "pushed_at": "2026-07-16T16:53:40Z",
-      "updated_label": "updated 4mo ago"
+      "updated_label": "updated 5mo ago"
     },
     {
       "name": "Eventify",
@@ -205,5 +205,5 @@
       "updated_label": "updated 4mo ago"
     }
   ],
-  "updated_date": "2026-12-11"
+  "updated_date": "2026-12-14"
 }
