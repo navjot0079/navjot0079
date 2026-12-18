@@ -3,7 +3,7 @@
   "repositories": 27,
   "stars": 0,
   "forks": 0,
-  "contributions": 260,
+  "contributions": 262,
   "contributions_source": "graphql",
   "followers": 6,
   "following": 10,
@@ -91,7 +91,7 @@
       "slug": "resumeai",
       "description": "A full-stack AI-powered resume analyzer that scores your resume against any job description using Google Gemini and gives actionable feedback to beat ATS filters.",
       "url": "https://github.com/navjot0079/ResumeAI",
-      "homepage": "https://resume-ai-qfdd.vercel.app/",
+      "homepage": "https://resume-ai-2kuc.vercel.app/",
       "stars": 0,
       "language": "JavaScript",
       "topics": [
@@ -125,8 +125,8 @@
           "name": "JWT"
         }
       ],
-      "pushed_at": "2026-09-22T16:09:12Z",
-      "updated_label": "updated 2mo ago"
+      "pushed_at": "2026-12-18T12:37:39Z",
+      "updated_label": "updated today"
     },
     {
       "name": "Wordle",
@@ -205,5 +205,5 @@
       "updated_label": "updated 4mo ago"
     }
   ],
-  "updated_date": "2026-12-14"
+  "updated_date": "2026-12-18"
 }
